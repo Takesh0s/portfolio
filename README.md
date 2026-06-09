@@ -1,65 +1,122 @@
-# portfolio-luiz-phillipe
+# portfolio — Luiz Phillipe de Souza Santos
 
-Portfólio pessoal — dark editorial com cursor customizado e preview flutuante de projetos.
+Portfólio pessoal desenvolvido em React 18 + Vite 5 + CSS Modules.
+Design dark editorial com tipografia Cormorant Garamond, cursor customizado com inércia
+e preview flutuante de projetos no hover — referenciado em dennissnellenberg.com.
 
-```
-Tech stack: React 18 + Vite 5 + CSS Modules
-Deploy:     Vercel (auto-deploy on push to main)
-```
+> Luiz Phillipe de Souza Santos — Engenheiro de Software · Brasília, DF
+> Universidade Católica de Brasília
+
+---
+
+## Stack
+
+| Camada      | Tecnologia                          |
+|-------------|-------------------------------------|
+| Framework   | React 18                            |
+| Build tool  | Vite 5                              |
+| Estilização | CSS Modules + variáveis CSS nativas |
+| Fontes      | Cormorant Garamond · JetBrains Mono · Outfit (Google Fonts) |
+| Deploy      | Vercel — auto-deploy on push to main |
+
+---
 
 ## Arquitetura
 
 ```
-src/
-├── index.css              # tokens globais, reset, scrollbar
-├── data.js                # projetos, skills e contato — edite aqui
-├── App.jsx                # raiz: monta as seções
-└── components/
-    ├── Cursor.jsx          # cursor customizado com ring e inércia
-    ├── Nav.jsx             # navbar fixa com blur ao scrollar
-    ├── Hero.jsx            # hero com texto fantasma e animações de entrada
-    ├── About.jsx           # bio + stats grid + skill tags
-    ├── Projects.jsx        # lista de projetos com preview flutuante (hover)
-    ├── Contact.jsx         # seção de contato minimalista
-    └── Footer.jsx          # rodapé simples
+portfolio/
+├── index.html
+├── vite.config.js
+├── vercel.json
+├── src/
+│   ├── index.css                   # tokens globais, reset, scrollbar, selection
+│   ├── data.js                     # projetos, skills e dados de contato — edite aqui
+│   ├── App.jsx                     # raiz: monta todas as seções
+│   ├── main.jsx                    # entry point React
+│   └── components/
+│       ├── Cursor.jsx              # cursor customizado: dot âmbar + ring com inércia (rAF)
+│       ├── Cursor.module.css
+│       ├── Nav.jsx                 # navbar fixa com blur ao scrollar (IntersectionObserver)
+│       ├── Nav.module.css
+│       ├── Hero.jsx                # hero: texto fantasma, animações de entrada escalonadas
+│       ├── Hero.module.css
+│       ├── About.jsx               # bio, stats grid 2×2, skill tags
+│       ├── About.module.css
+│       ├── Projects.jsx            # lista de projetos + preview flutuante no hover
+│       ├── Projects.module.css
+│       ├── Contact.jsx             # seção de contato: e-mail, LinkedIn, GitHub
+│       ├── Contact.module.css
+│       ├── Footer.jsx
+│       ├── Footer.module.css
+│       └── useReveal.js            # hook IntersectionObserver para reveal por scroll
 ```
 
-## Setup local
+---
+
+## Design System
+
+| Token              | Valor      | Uso                                  |
+|--------------------|------------|--------------------------------------|
+| `--bg`             | `#0b0b09`  | fundo base                           |
+| `--bg2`            | `#111110`  | superfície secundária                |
+| `--bg3`            | `#191917`  | preview flutuante, hover             |
+| `--amber`          | `#c8933a`  | acento principal — títulos em italic, CTA, cursor |
+| `--amber-light`    | `#e8b060`  | hover states                         |
+| `--amber-dim`      | `rgba(200,147,58,0.10)` | fundo hover nos itens de projeto |
+| `--text`           | `#ede8df`  | texto primário                       |
+| `--text2`          | `#8a857c`  | texto secundário, descrições         |
+| `--text3`          | `#38362f`  | texto fantasma, numeração, separadores |
+| `--border`         | `#1e1e1b`  | bordas padrão                        |
+| `--border2`        | `#2c2c28`  | bordas em hover / skill tags         |
+| `--serif`          | Cormorant Garamond | display, títulos de seção    |
+| `--mono`           | JetBrains Mono | body, labels, nav, tags          |
+| `--sans`           | Outfit     | subtítulos, botão CTA                |
+
+---
+
+## Rodando localmente
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # gera /dist
-npm run preview    # preview do build final
+npm run build      # bundle de produção em /dist
+npm run preview    # serve o /dist localmente
 ```
 
-## Deploy na Vercel
+---
 
-1. Crie um repositório no GitHub e faça push deste projeto
-2. Acesse https://vercel.com e conecte o repositório
-3. Framework: **Vite** (detectado automaticamente)
-4. Build command: `npm run build`  |  Output dir: `dist`
-5. Clique em Deploy — pronto
+## Deploy
 
-Auto-deploy ativado em cada `git push main`.
+O projeto está configurado para Vercel via `vercel.json`.
+Qualquer `git push main` dispara rebuild e deploy automático.
 
-## Atualizar projetos
+```
+Build command:  npm run build
+Output dir:     dist
+Framework:      Vite (detectado automaticamente)
+```
 
-Edite `src/data.js` — array `PROJECTS`. Cada projeto aceita:
+---
 
-| Campo    | Descrição                                          |
-|----------|----------------------------------------------------|
-| id       | identificador único (string)                       |
-| num      | número exibido ("01", "02"…)                       |
-| name     | nome do projeto                                    |
-| tagline  | subtítulo curto (aparece no preview flutuante)     |
-| desc     | descrição completa (exibida na lista)              |
-| tags     | array de strings com tecnologias                   |
-| url      | link do GitHub ou deploy                           |
-| color    | cor de acento do preview (hex)                     |
+## Adicionando ou editando projetos
 
-## Domínio personalizado (opcional)
+Edite o array `PROJECTS` em `src/data.js`. Cada entrada aceita:
 
-Compre em Namecheap / Porkbun (mais baratos que GoDaddy).
-Sugestões: `luizphillipe.dev` · `luizphillipe.com.br` · `lpsantos.dev`
-Na Vercel: Settings → Domains → Add Domain.
+| Campo     | Tipo     | Descrição                                             |
+|-----------|----------|-------------------------------------------------------|
+| `id`      | string   | identificador único                                   |
+| `num`     | string   | número exibido na lista ("01", "02"…)                 |
+| `name`    | string   | nome do projeto                                       |
+| `tagline` | string   | subtítulo curto — aparece no preview flutuante        |
+| `desc`    | string   | descrição completa — exibida na lista                 |
+| `tags`    | string[] | tecnologias usadas                                    |
+| `url`     | string   | link do GitHub ou do deploy                           |
+| `color`   | string   | cor hex de acento do preview flutuante                |
+
+---
+
+## Autor
+
+| Nome                        | GitHub                                         | LinkedIn |
+|-----------------------------|------------------------------------------------|----------|
+| Luiz Phillipe de Souza Santos | [@Takesh0s](https://github.com/Takesh0s)     | [luiz-phillipe-499078203](https://www.linkedin.com/in/luiz-phillipe-499078203/) |
