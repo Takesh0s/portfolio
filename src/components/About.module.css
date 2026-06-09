@@ -1,0 +1,103 @@
+.about {
+  padding: 9rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.label {
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--amber);
+}
+
+.headline {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin-bottom: 2.5rem;
+}
+.headline em { font-style: italic; color: var(--amber); }
+
+.text {
+  font-size: 0.79rem;
+  line-height: 1.9;
+  color: var(--text2);
+  margin-bottom: 1.1rem;
+}
+
+.stackBlock {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.stackLabel {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 1.2rem;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  border: 1px solid var(--border2);
+  padding: 0.35rem 0.85rem;
+  transition: color 0.25s, border-color 0.25s;
+}
+.tag:hover { color: var(--amber); border-color: var(--amber); }
+
+/* ── Stats ── */
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 1rem;
+}
+.statBox {
+  padding: 2.5rem 2rem;
+  border: 1px solid var(--border);
+  transition: border-color 0.3s, background 0.3s;
+}
+.statBox:hover {
+  border-color: var(--amber);
+  background: var(--amber-dim);
+}
+.statNum {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 3.2rem;
+  color: var(--amber);
+  line-height: 1;
+}
+.statLabel {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; gap: 3.5rem; padding: 6rem 1.5rem; }
+}

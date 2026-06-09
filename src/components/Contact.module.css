@@ -1,0 +1,84 @@
+.section {
+  padding: 11rem 3rem 7rem;
+}
+
+.inner {
+  max-width: 780px;
+}
+
+.label {
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--amber);
+}
+
+.headline {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.025em;
+  margin-bottom: 3rem;
+}
+.headline em { font-style: italic; color: var(--amber); }
+
+.desc {
+  font-size: 0.8rem;
+  line-height: 1.85;
+  color: var(--text2);
+  max-width: 440px;
+  margin-bottom: 3.5rem;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  transition: color 0.25s;
+  max-width: 560px;
+}
+.link:last-child { border-bottom: 1px solid var(--border); }
+.link:hover { color: var(--amber); }
+
+.linkLabel {
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text3);
+  transition: color 0.25s;
+}
+.link:hover .linkLabel { color: var(--amber-light); }
+
+.linkVal {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 400;
+  transition: color 0.25s;
+}
+
+@media (max-width: 640px) {
+  .section { padding: 7rem 1.5rem 5rem; }
+  .link { flex-direction: column; gap: 0.35rem; }
+}

@@ -1,0 +1,166 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 3rem 5.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Ghost background text ── */
+.ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(9rem, 22vw, 21rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text3);
+  user-select: none;
+  pointer-events: none;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  animation: ghostIn 1.4s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Content ── */
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.67rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.8s 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.eyebrowLine {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--amber);
+  flex-shrink: 0;
+}
+
+.title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3.6rem, 9.5vw, 8.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.025em;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.95s 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.title em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.sub {
+  margin-top: 2rem;
+  max-width: 460px;
+  font-size: 0.78rem;
+  line-height: 1.85;
+  color: var(--text2);
+  font-family: var(--mono);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.85s 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.actions {
+  margin-top: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.85s 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--amber);
+  padding: 0.9rem 2.2rem;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.2s;
+}
+
+.cta:hover {
+  background: var(--amber-light);
+  transform: translateY(-2px);
+}
+
+.ctaArrow {
+  font-size: 1rem;
+  transition: transform 0.3s;
+}
+
+.cta:hover .ctaArrow {
+  transform: translateY(3px);
+}
+
+.scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+.scrollLine {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--text3);
+}
+
+.bottomLine {
+  position: absolute;
+  bottom: 0;
+  left: 3rem;
+  right: 3rem;
+  height: 1px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+/* ── Keyframes ── */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ghostIn {
+  to { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 0 1.5rem 4.5rem; }
+  .ghost { font-size: clamp(5.5rem, 28vw, 10rem); }
+  .actions { gap: 2rem; }
+  .scroll { display: none; }
+  .bottomLine { left: 1.5rem; right: 1.5rem; }
+}
